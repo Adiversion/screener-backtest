@@ -1,0 +1,639 @@
+{
+  "config_hash": "f4b4e3f7a20e4a4de94970b4d9ad378c03686e60e75893306737484f02b2dcee",
+  "window": [
+    null,
+    null
+  ],
+  "universe": {
+    "symbols": 2805,
+    "sessions": 2203,
+    "from": "2018-01-01",
+    "to": "2026-12-03"
+  },
+  "benchmark": {
+    "N": 2802,
+    "mean_return": 0.6868,
+    "median_return": 0.0017,
+    "pct_positive": 0.525
+  },
+  "mode": "exploratory",
+  "exploratory": true,
+  "data_quality": {
+    "rows": 927152,
+    "symbols": 2805,
+    "sessions": 2203,
+    "date_min": "2018-01-01",
+    "date_max": "2026-12-03",
+    "missing_ohlcv_cells": 0,
+    "duplicate_symbol_date": 0,
+    "high_less_than_low": 0,
+    "close_outside_range": 6,
+    "zero_volume": 1298,
+    "non_positive_price": 0,
+    "delivery_data_available": true,
+    "delivery_rows": 37882,
+    "surveillance_lists_available": false
+  },
+  "audit": {
+    "passed": true,
+    "tests": [
+      {
+        "test": "truncation",
+        "checked": 35,
+        "mismatches": 0,
+        "pass": true
+      },
+      {
+        "test": "shuffle_future",
+        "checked": 19,
+        "mismatches": 0,
+        "pass": true
+      },
+      {
+        "test": "static_scan",
+        "hits": [],
+        "exemptions": [
+          {
+            "module": "participation.py",
+            "pattern": "shift(-",
+            "reason": "Reads the future on purpose, to LABEL a cohort: 'participation later expanded back through the level' is not knowable until it has happened. The label is descriptive only and is never an entry signal; cohorts A, B and D are all point-in-time. See label_cohorts's docstring."
+          },
+          {
+            "module": "verdict.py",
+            "pattern": "shift(-",
+            "reason": "Computes forward returns, which are OUTCOMES measured after the verdict. The score at each session is built by ranking.build_long from data through that session only, so no outcome can flow backwards into a verdict. See the module docstring."
+          }
+        ],
+        "pass": true
+      },
+      {
+        "test": "ordering",
+        "checked": 226742,
+        "violations": 0,
+        "pass": true
+      },
+      {
+        "test": "cutoff",
+        "max_date": "2026-12-03",
+        "cutoff": "2026-12-03",
+        "pass": true
+      }
+    ]
+  },
+  "verdict": {
+    "label": "SEE COMPARISON",
+    "reason": "requires baseline CIs (see table)"
+  },
+  "results": {
+    "aae_acceptance": {
+      "1000": {
+        "strategy": "aae_acceptance",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 879,
+          "WinRate": 0.0739,
+          "WinRate_CI": [
+            0.0569,
+            0.0922
+          ],
+          "LossRate": 0.7702,
+          "TimeExitRate": 0.1411,
+          "SafeRate": 0.5267,
+          "SafeRate_CI": [
+            0.4926,
+            0.5586
+          ],
+          "TailBreach": 0.1399,
+          "Expectancy": -0.0222,
+          "Expectancy_CI": [
+            -0.0265,
+            -0.0177
+          ],
+          "Expectancy_median": -0.0436,
+          "ProfitFactor": 0.438,
+          "Std": 0.0687,
+          "P25": -0.0614,
+          "P75": -0.004,
+          "MAE_mean": -0.0326,
+          "MFE_mean": 0.0474,
+          "Sessions_mean": 6.56,
+          "Strategy": "aae_acceptance",
+          "signals": 1427,
+          "skipped": 548
+        },
+        "portfolio": {
+          "trades": 879,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 879
+      }
+    },
+    "trap": {
+      "1000": {
+        "strategy": "trap",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 2416,
+          "WinRate": 0.1937,
+          "WinRate_CI": [
+            0.1784,
+            0.2094
+          ],
+          "LossRate": 0.7388,
+          "TimeExitRate": 0.1118,
+          "SafeRate": 0.4516,
+          "SafeRate_CI": [
+            0.4305,
+            0.4719
+          ],
+          "TailBreach": 0.5873,
+          "Expectancy": -0.0276,
+          "Expectancy_CI": [
+            -0.0315,
+            -0.0237
+          ],
+          "Expectancy_median": -0.0899,
+          "ProfitFactor": 0.542,
+          "Std": 0.0971,
+          "P25": -0.0911,
+          "P75": 0.0084,
+          "MAE_mean": -0.0517,
+          "MFE_mean": 0.0692,
+          "Sessions_mean": 5.75,
+          "Strategy": "trap",
+          "signals": 3671,
+          "skipped": 1255
+        },
+        "portfolio": {
+          "trades": 2416,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 2416
+      }
+    },
+    "breakout_day": {
+      "1000": {
+        "strategy": "breakout_day",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 8954,
+          "WinRate": 0.1357,
+          "WinRate_CI": [
+            0.1287,
+            0.1428
+          ],
+          "LossRate": 0.7193,
+          "TimeExitRate": 0.1752,
+          "SafeRate": 0.7019,
+          "SafeRate_CI": [
+            0.6921,
+            0.7113
+          ],
+          "TailBreach": 0.361,
+          "Expectancy": -0.0192,
+          "Expectancy_CI": [
+            -0.0208,
+            -0.0174
+          ],
+          "Expectancy_median": -0.0406,
+          "ProfitFactor": 0.583,
+          "Std": 0.0838,
+          "P25": -0.0902,
+          "P75": 0.0093,
+          "MAE_mean": -0.0469,
+          "MFE_mean": 0.0627,
+          "Sessions_mean": 7.48,
+          "Strategy": "breakout_day",
+          "signals": 13519,
+          "skipped": 4565
+        },
+        "portfolio": {
+          "trades": 8954,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 8954
+      }
+    },
+    "vol_breakout": {
+      "1000": {
+        "strategy": "vol_breakout",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 20513,
+          "WinRate": 0.1238,
+          "WinRate_CI": [
+            0.119,
+            0.1281
+          ],
+          "LossRate": 0.7298,
+          "TimeExitRate": 0.1732,
+          "SafeRate": 0.7202,
+          "SafeRate_CI": [
+            0.7139,
+            0.7264
+          ],
+          "TailBreach": 0.3448,
+          "Expectancy": -0.0203,
+          "Expectancy_CI": [
+            -0.0214,
+            -0.0192
+          ],
+          "Expectancy_median": -0.0398,
+          "ProfitFactor": 0.551,
+          "Std": 0.0806,
+          "P25": -0.0901,
+          "P75": 0.0057,
+          "MAE_mean": -0.0461,
+          "MFE_mean": 0.0603,
+          "Sessions_mean": 7.52,
+          "Strategy": "vol_breakout",
+          "signals": 30474,
+          "skipped": 9961
+        },
+        "portfolio": {
+          "trades": 20513,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 20513
+      }
+    },
+    "momentum_top": {
+      "1000": {
+        "strategy": "momentum_top",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 6304,
+          "WinRate": 0.1715,
+          "WinRate_CI": [
+            0.1618,
+            0.1799
+          ],
+          "LossRate": 0.6951,
+          "TimeExitRate": 0.1675,
+          "SafeRate": 0.6361,
+          "SafeRate_CI": [
+            0.624,
+            0.6483
+          ],
+          "TailBreach": 0.4112,
+          "Expectancy": -0.0163,
+          "Expectancy_CI": [
+            -0.0184,
+            -0.0141
+          ],
+          "Expectancy_median": -0.0444,
+          "ProfitFactor": 0.662,
+          "Std": 0.091,
+          "P25": -0.0908,
+          "P75": 0.0254,
+          "MAE_mean": -0.0506,
+          "MFE_mean": 0.0722,
+          "Sessions_mean": 7.56,
+          "Strategy": "momentum_top",
+          "signals": 9061,
+          "skipped": 2757
+        },
+        "portfolio": {
+          "trades": 6304,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 6304
+      }
+    },
+    "high_52w": {
+      "1000": {
+        "strategy": "high_52w",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 4773,
+          "WinRate": 0.1075,
+          "WinRate_CI": [
+            0.0989,
+            0.1159
+          ],
+          "LossRate": 0.7243,
+          "TimeExitRate": 0.1798,
+          "SafeRate": 0.7653,
+          "SafeRate_CI": [
+            0.7532,
+            0.7771
+          ],
+          "TailBreach": 0.2835,
+          "Expectancy": -0.0177,
+          "Expectancy_CI": [
+            -0.0199,
+            -0.0156
+          ],
+          "Expectancy_median": -0.0321,
+          "ProfitFactor": 0.567,
+          "Std": 0.0773,
+          "P25": -0.0865,
+          "P75": 0.0056,
+          "MAE_mean": -0.0425,
+          "MFE_mean": 0.0572,
+          "Sessions_mean": 7.65,
+          "Strategy": "high_52w",
+          "signals": 8241,
+          "skipped": 3468
+        },
+        "portfolio": {
+          "trades": 4773,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 4773
+      }
+    },
+    "trend": {
+      "1000": {
+        "strategy": "trend",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 158425,
+          "WinRate": 0.12,
+          "WinRate_CI": [
+            0.1184,
+            0.1216
+          ],
+          "LossRate": 0.7155,
+          "TimeExitRate": 0.1918,
+          "SafeRate": 0.7813,
+          "SafeRate_CI": [
+            0.7793,
+            0.7834
+          ],
+          "TailBreach": 0.2765,
+          "Expectancy": -0.0152,
+          "Expectancy_CI": [
+            -0.0156,
+            -0.0148
+          ],
+          "Expectancy_median": -0.0318,
+          "ProfitFactor": 0.621,
+          "Std": 0.0785,
+          "P25": -0.0801,
+          "P75": 0.0083,
+          "MAE_mean": -0.0425,
+          "MFE_mean": 0.0621,
+          "Sessions_mean": 7.99,
+          "Strategy": "trend",
+          "signals": 247242,
+          "skipped": 88817
+        },
+        "portfolio": {
+          "trades": 158425,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 158425
+      }
+    },
+    "fip_proxy": {
+      "1000": {
+        "strategy": "fip_proxy",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 11210,
+          "WinRate": 0.0925,
+          "WinRate_CI": [
+            0.087,
+            0.0979
+          ],
+          "LossRate": 0.7357,
+          "TimeExitRate": 0.1919,
+          "SafeRate": 0.7881,
+          "SafeRate_CI": [
+            0.7806,
+            0.7957
+          ],
+          "TailBreach": 0.2722,
+          "Expectancy": -0.0198,
+          "Expectancy_CI": [
+            -0.0211,
+            -0.0184
+          ],
+          "Expectancy_median": -0.0323,
+          "ProfitFactor": 0.514,
+          "Std": 0.0734,
+          "P25": -0.0777,
+          "P75": 0.0025,
+          "MAE_mean": -0.0423,
+          "MFE_mean": 0.0559,
+          "Sessions_mean": 7.95,
+          "Strategy": "fip_proxy",
+          "signals": 17446,
+          "skipped": 6236
+        },
+        "portfolio": {
+          "trades": 11210,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 11210
+      }
+    },
+    "high_effort_low_result": {
+      "1000": {
+        "strategy": "high_effort_low_result",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 10456,
+          "WinRate": 0.1161,
+          "WinRate_CI": [
+            0.1098,
+            0.122
+          ],
+          "LossRate": 0.7285,
+          "TimeExitRate": 0.1928,
+          "SafeRate": 0.7563,
+          "SafeRate_CI": [
+            0.7478,
+            0.7647
+          ],
+          "TailBreach": 0.3106,
+          "Expectancy": -0.0185,
+          "Expectancy_CI": [
+            -0.02,
+            -0.017
+          ],
+          "Expectancy_median": -0.0363,
+          "ProfitFactor": 0.569,
+          "Std": 0.0786,
+          "P25": -0.0899,
+          "P75": 0.0066,
+          "MAE_mean": -0.0435,
+          "MFE_mean": 0.0599,
+          "Sessions_mean": 7.79,
+          "Strategy": "high_effort_low_result",
+          "signals": 14706,
+          "skipped": 4250
+        },
+        "portfolio": {
+          "trades": 10456,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 10456
+      }
+    },
+    "recovered_after_rej": {
+      "1000": {
+        "strategy": "recovered_after_rej",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 1146,
+          "WinRate": 0.1998,
+          "WinRate_CI": [
+            0.1771,
+            0.2234
+          ],
+          "LossRate": 0.5794,
+          "TimeExitRate": 0.308,
+          "SafeRate": 0.8508,
+          "SafeRate_CI": [
+            0.8298,
+            0.8709
+          ],
+          "TailBreach": 0.1824,
+          "Expectancy": 0.0114,
+          "Expectancy_CI": [
+            0.0065,
+            0.0166
+          ],
+          "Expectancy_median": -0.0115,
+          "ProfitFactor": 1.391,
+          "Std": 0.0886,
+          "P25": -0.0492,
+          "P75": 0.0716,
+          "MAE_mean": -0.0337,
+          "MFE_mean": 0.0961,
+          "Sessions_mean": 9.83,
+          "Strategy": "recovered_after_rej",
+          "signals": 1575,
+          "skipped": 429
+        },
+        "portfolio": {
+          "trades": 1146,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 1146
+      }
+    },
+    "random": {
+      "1000": {
+        "strategy": "random",
+        "capital": 1000.0,
+        "metrics": {
+          "N": 1666,
+          "WinRate": 0.0204,
+          "WinRate_CI": [
+            0.0138,
+            0.0276
+          ],
+          "LossRate": 0.8349,
+          "TimeExitRate": 0.8343,
+          "SafeRate": 0.9352,
+          "SafeRate_CI": [
+            0.9238,
+            0.9466
+          ],
+          "TailBreach": 0.0876,
+          "Expectancy": -0.0246,
+          "Expectancy_CI": [
+            -0.0267,
+            -0.0226
+          ],
+          "Expectancy_median": -0.0293,
+          "ProfitFactor": 0.221,
+          "Std": 0.0421,
+          "P25": -0.0433,
+          "P75": -0.0115,
+          "MAE_mean": -0.0194,
+          "MFE_mean": 0.0234,
+          "Sessions_mean": 2.88,
+          "Strategy": "random",
+          "signals": 1999,
+          "skipped": 333
+        },
+        "portfolio": {
+          "trades": 1666,
+          "overlapping": true,
+          "applicable": false,
+          "final": null,
+          "total_return": null,
+          "max_dd": null,
+          "CAGR": null,
+          "longest_losing_streak": null,
+          "trades_per_year": null
+        },
+        "n_trades": 1666
+      }
+    }
+  }
+}
